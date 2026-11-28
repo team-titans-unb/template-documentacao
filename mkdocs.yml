@@ -1,0 +1,105 @@
+# ==========================================================
+# Troque os campos marcados com TROCAR ao criar o repositório
+# a partir do template (veja "Primeiros passos" no README).
+# ==========================================================
+
+site_name: Nome do Projeto  # TROCAR
+
+site_url: https://team-titans-unb.github.io/p_projeto/  # TROCAR: nome do repositório
+repo_url: https://github.com/team-titans-unb/p_projeto  # TROCAR
+repo_name: repo-projeto  # TROCAR
+site_description: "Documentação do projeto da Equipe Titans"  # TROCAR
+
+nav:
+  - Home: index.md
+
+  - Projeto:  # TROCAR: nome do robô ou versão (ex.: Bio-V2)
+    - Visão geral: pages/projeto/index.md
+    - Mecânica: pages/projeto/mec.md
+    - Eletrônica: pages/projeto/eletr.md
+    - Controle: pages/projeto/contro.md
+    - Software: pages/projeto/soft.md
+
+  - Estudos:
+    - Sobre: pages/estudos/index.md
+    - Modelo de estudo: pages/estudos/modelo.md
+
+  - Ferramentas: ferramentas.md
+
+# Quadro Kanban na Home (marcador <!-- kanban --> em docs/index.md).
+# org: dono do projeto; project: número da URL .../orgs/team-titans-unb/projects/<número>
+# Sem projeto? Apague este bloco e o marcador da Home.
+extra:
+  kanban:
+    org: team-titans-unb
+    project: 0  # TROCAR
+
+hooks:
+  - hooks/kanban.py
+
+theme:
+  name: material
+  language: pt-BR
+
+  features:
+    - content.code.annotate
+    - content.tabs.link
+    - navigation.tabs
+    - navigation.indexes
+    - header.autohide
+    - navigation.instant
+    - navigation.top
+    - navigation.tracking
+
+  palette:
+
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/lightbulb-outline
+        name: Mude para o tema escuro
+
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/lightbulb
+        name: Mude para o tema claro
+
+
+  logo: assets/titans.png
+  favicon: assets/titansIco.ico
+  highlightjs: true
+
+extra_css:
+  - overrides/styles.css
+  - overrides/tabelas.css
+  - overrides/kanban.css
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css
+
+# Fórmulas: $...$ no texto e $$...$$ em bloco (KaTeX)
+extra_javascript:
+  - javascripts/katex.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js
+
+markdown_extensions:
+    - admonition
+    - attr_list
+    - md_in_html
+    - tables
+    - toc:
+        permalink: true
+    - pymdownx.details
+    - pymdownx.highlight:
+        anchor_linenums: true
+    - pymdownx.inlinehilite
+    - pymdownx.arithmatex:
+        generic: true
+    # Blocos ```mermaid viram diagramas
+    - pymdownx.superfences:
+        custom_fences:
+          - name: mermaid
+            class: mermaid
+            format: !!python/name:pymdownx.superfences.fence_code_format
